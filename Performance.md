@@ -13,6 +13,14 @@ For this type of performance, Alchemist monitors how fast everything happens whe
 
 This test was based off purely how fast it took to find and load the profile into the cache. 1,000,000+ entries showed a slight decrease in performance, but it was still very fast considering the conditions.
 
+The things that we do in order after this has been dispatched go as following:
+1. Update the player's current IP address
+2. Update the player's username
+3. Set player's current server
+4. Make a new session and add it to the profile
+5. Add UUID and username into the UUID cache
+6. Save profile
+
 # 2nd Part: Task Performance
 
 This type of performance is subject to how we run tasks. The tasks that we run are not very impactful but could still be factored into the performance calculation.
