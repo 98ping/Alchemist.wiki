@@ -9,3 +9,4 @@ Below is a list of servers that use/used my plugin as a showcase of them in case
 2. Jungle Realms
 3. Kira Network
 4. Cynic Network
+5. BedlessMC
