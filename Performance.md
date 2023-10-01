@@ -29,11 +29,16 @@ We run 2 main tasks, `ClearOutExpirablesTask` and `SyncTask`. These tasks are pr
 
 # 3rd Part: Profiling 
 
-We have ran a few JProfilers on our code to see what would happen. The work environment here was 1,300,000 million profiles as well as 300 decoy players on the server. The results are below.
+We have ran a few JProfilers on our code to see what would happen. The work environment here was 1,300,000 profiles as well as 300 decoy players on the server. The results are below.
 
 ![image](https://github.com/98ping/Alchemist/assets/67809373/0a5851fc-a7c9-4695-8013-d7b4181a6578)
 ![image](https://github.com/98ping/Alchemist/assets/67809373/96001c92-4634-48ac-b9d9-641499db237a)
 
+As you can see, the object that our package 'ltd.matrixstudios.alchemist' used the most was the GameProfile. This number is based on the instances of the class in memory which does make sense because we do have 1.3 million profiles in the db. Although we do not load every single profile directly from mongo, there are still a lot of profiles being pulled and pushed from the database. 
+
+Our threading process was also pretty flawless as we had no blocked threads, which was expected, and very minimal pressure on the common pool for allocating a set amount of threads to attend to a task. As for memory, the most I saw the value jump to was about +340mb to a 1024mb allocated server running at the set 300 players. Of course, if you are ever to get 300 players you may want to consider adding more memory but this is just a starting benchmark.
+
+The only other thing to go over is the CPU load which is a bit high but for reasons that you may expect. This was running on my main computer which is pretty chaotic considering how many things I have to have open in order to run this program so I do not really factor it into the equation that heavily but it does still spike because of how many minecraft connections I have open using mineflayer. 
 
 # 4th Part: Feature Performance
 
