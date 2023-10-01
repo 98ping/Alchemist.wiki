@@ -27,7 +27,15 @@ This type of performance is subject to how we run tasks. The tasks that we run a
 
 We run 2 main tasks, `ClearOutExpirablesTask` and `SyncTask`. These tasks are pretty self-explanatory and are run using Bukkit's asynchronous schedular which means they do not appear on timings unless you factor in async-threads.
 
-# 3rd Part: Feature Performance
+# 3rd Part: Profiling 
+
+We have ran a few JProfilers on our code to see what would happen. The work environment here was 1,300,000 million profiles as well as 300 decoy players on the server. The results are below.
+
+![image](https://github.com/98ping/Alchemist/assets/67809373/0a5851fc-a7c9-4695-8013-d7b4181a6578)
+![image](https://github.com/98ping/Alchemist/assets/67809373/96001c92-4634-48ac-b9d9-641499db237a)
+
+
+# 4th Part: Feature Performance
 
 This type of performance is related to some of our more server-intensive features. Such as grants, punishments, and alts. The processing for all of these values happens asynchronously and is sent to a cache that is updated through redis to ensure that there is never desync between servers. Doing this allows Alchemist to pull items in a faster time because our caches use HashMaps which have an O(1) time complexity. 
 
