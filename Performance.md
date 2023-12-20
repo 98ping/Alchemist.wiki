@@ -11,7 +11,7 @@ For this type of performance, Alchemist monitors how fast everything happens whe
 
 The best case time complexity for a raw login event is $O(1)$ which would represent the profile already existing in the cache. The worst possible time complexity is $O(log n)$ which is a pure mongodb search using an indexed ```_id``` field.
 
-When you tack on all of the extra things that we have to load such as punishments and grants, the average time complexity grows to $O(x)O(y)$ which is factoring in the time it takes to load ```RankGrants``` as well as ```Punishments```. ```x``` represents RankGrants and ```y``` represents Punishments.
+When you tack on all of the extra things that we have to load such as punishments and grants, the average time complexity grows to $O(log x)O(log y)$ which is factoring in the time it takes to load ```RankGrants``` as well as ```Punishments```. ```x``` represents RankGrants and ```y``` represents Punishments.
 
 ![performance](https://github.com/98ping/Alchemist/assets/67809373/11e87576-3073-46a2-8ba5-973c0b3adebf)
 
